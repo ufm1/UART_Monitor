@@ -1,9 +1,13 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OPT3101 휴대폰 조회</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OPT3101 휴대폰 조회 · RC3 숫자 변경형</title><style>
 #ol-relay{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172333;background:#fff;border:1px solid #bcc8d6;border-radius:6px;margin:10px;padding:12px;position:relative;z-index:2}
 #ol-relay *{box-sizing:border-box}#ol-relay summary{font-size:16px;font-weight:700;cursor:pointer}#ol-relay .ol-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}#ol-relay label{display:block;font-size:12px}#ol-relay input:not([type=checkbox]){display:block;width:100%!important;min-height:38px;padding:7px;border:1px solid #b8c5d5;border-radius:4px;background:#fff;color:#172333}#ol-relay button{min-height:38px;padding:6px 12px;border:1px solid #aebed1;border-radius:4px;background:#f4f7fb;color:#172333;font:inherit;cursor:pointer}#ol-relay button:disabled{opacity:.5;cursor:default}#ol-relay .ol-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}#ol-relay .ol-note{font-size:12px;color:#526177;margin:7px 0}#ol-relay #ol-status{font-weight:650;white-space:pre-wrap;overflow-wrap:anywhere;padding:7px 0}#ol-relay .ol-stats{font-size:12px;line-height:1.8;font-variant-numeric:tabular-nums}#ol-relay #ol-error{color:#a52626;white-space:pre-wrap;overflow-wrap:anywhere}#ol-relay input[type=checkbox]{width:auto;min-height:0}#ol-relay #ol-forget{font-size:12px} @media(max-width:650px){#ol-relay .ol-grid{grid-template-columns:1fr}#ol-relay{margin:8px;padding:10px}}
 
 body{margin:0;background:#edf1f5;color:#172333;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1100px;margin:auto;padding:8px}h1{font-size:20px;margin:8px 4px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.card,.plot,.volts{background:white;border:1px solid #bcc8d6;border-radius:6px;padding:12px}.card .value{font-size:26px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.card .label,.minor{font-size:12px;color:#526177}.mode{padding:10px;border:1px solid #bcc8d6;background:white;margin:8px 0;font-weight:700}.mode.demo{background:#fff5d8;color:#785400;border-color:#c79837}.mode.live{background:#e8f2ff;color:#174c8c}.plots{display:grid;gap:8px}.plot h2,.volts h2{font-size:14px;margin:0 0 8px}.canvas-wrap{position:relative;height:220px}.volts{margin:8px 0;overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:7px;border-bottom:1px solid #d5dde7;text-align:right}th:first-child,td:first-child{text-align:left}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.controls button{padding:8px 12px;border:1px solid #aebed1;border-radius:4px;background:white;cursor:pointer}#freshness{font-size:12px;white-space:pre-wrap}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:500px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card .value{font-size:24px}}
-</style><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script></head><body><section id="ol-control" style="border:1px solid #bcc8d6;padding:12px;margin:10px;border-radius:6px"><h2 style="font-size:17px">휴대폰 원격 측정 제어</h2><p id="ol-control-peer">PC 연결 상태를 기다립니다.</p><div class="ol-actions"><button type="button" id="ol-start" disabled>측정 시작 · cshot 3 500 0</button> <button type="button" id="ol-stop" disabled>측정 중지 · cstop</button></div><p id="ol-control-status" role="status" aria-live="polite">명령 결과가 없습니다.</p><p>시작은 cshot 3 500 0, 측정 중지는 cstop만 전송합니다. cstop은 DAC 출력 차단이나 비상정지가 아닙니다. PC·UART·인터넷 연결이 필요합니다. 결과 미확인 시 자동 재송하지 않습니다.</p></section><main><h1>OPT3101 · 휴대폰 실시간 조회</h1><section id="ol-relay" aria-label="Supabase リレー"><details open><summary>휴대폰 조회 · 연결 설정</summary>
+
+/* Editable remote control build RC3 */
+#ol-control{display:block!important;visibility:visible!important;background:#fff;color:#172333;border:2px solid #2563eb!important;padding:14px!important;margin:12px 0!important;border-radius:6px;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#ol-control h2{margin:0 0 10px;font-size:18px}#ol-control .args{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#ol-control label{font-size:13px;display:block}#ol-control input:not([type=checkbox]){box-sizing:border-box;width:100%;min-height:46px;padding:8px;font-size:18px;border:1px solid #8e9db0;border-radius:4px}#ol-control .ol-actions{display:flex;gap:10px;margin:12px 0}#ol-control button{flex:1;min-height:52px;padding:10px;font-size:17px;font-weight:700;border:1px solid #2563eb;border-radius:4px;background:#2563eb;color:white}#ol-control #ol-stop{background:#fff;color:#a52626;border-color:#a52626}#ol-control button:disabled{opacity:.55;cursor:not-allowed}#ol-command-preview{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:8px;background:#edf1f5}#ol-control p{overflow-wrap:anywhere}#ol-control .minor{font-size:12px}
+</style><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script></head><body><main><h1>OPT3101 · 휴대폰 실시간 조회</h1><section id="ol-relay" aria-label="Supabase リレー"><details open><summary>휴대폰 조회 · 연결 설정</summary>
 <p class="ol-note">PC와 휴대폰에서 같은 계정으로 로그인하세요. 비공개 채널: <b>opt3101-live</b> · 실제 측정값과 가짜 테스트 데이터는 구분됩니다.</p>
 <form id="ol-form"><div class="ol-grid">
 <label>Supabase Project URL<input id="ol-url" type="url" placeholder="https://프로젝트.supabase.co" autocomplete="off" required></label>
@@ -12,8 +16,15 @@ body{margin:0;background:#edf1f5;color:#172333;font:14px/1.5 -apple-system,Blink
 <label>비밀번호<input id="ol-password" type="password" autocomplete="current-password" required></label>
 </div><p class="ol-note"><label><input id="ol-remember" type="checkbox" checked> 이 기기에 URL·공개 키·이메일만 기억합니다. 비밀번호와 로그인 토큰은 저장하지 않습니다.</label></p>
 <div class="ol-actions"><button id="ol-connect" type="submit">로그인 · 수신 연결</button><button id="ol-disconnect" type="button" disabled>로그아웃 · 연결 해제</button><button id="ol-forget" type="button">저장 설정 지우기</button></div></form>
-<p class="ol-note">이 화면에서는 고정된 측정 시작·중지 명령을 PC에 요청할 수 있습니다. 휴대폰 화면을 켜 둔 상태로 사용하세요. 백그라운드에서는 브라우저가 수신을 멈출 수 있습니다.</p>
+<p class="ol-note">이 화면에서는 숫자를 수정한 cshot 명령과 cstop 명령을 PC에 요청할 수 있습니다. 휴대폰 화면을 켜 둔 상태로 사용하세요. 백그라운드에서는 브라우저가 수신을 멈출 수 있습니다.</p>
 </details><div id="ol-status" role="status" aria-live="polite">연결하지 않았습니다.</div><div id="ol-error" role="alert"></div><div class="ol-stats" id="ol-stats">채널: opt3101-live</div></section>
+<section id="ol-control" aria-label="휴대폰 측정 제어"><h2>측정 시작 · 중지 <small>RC3 · 숫자 변경형</small></h2>
+<div class="args"><label>첫 번째 숫자<input id="ol-arg1" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="10" value="3" autocomplete="off"></label><label>두 번째 숫자<input id="ol-arg2" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="10" value="500" autocomplete="off"></label><label>세 번째 숫자<input id="ol-arg3" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="10" value="0" autocomplete="off"></label></div>
+<p>시작 시 보낼 명령입니다.</p><code id="ol-command-preview">cshot 3 500 0</code>
+<div class="ol-actions"><button type="button" id="ol-start" disabled>측정 시작</button><button type="button" id="ol-stop" disabled>측정 중지 · cstop</button></div>
+<p id="ol-control-peer" role="status">로그인 후 PC의 중계·UART 연결과 원격 제어 허용을 확인합니다. 버튼은 연결 확인 전에는 비활성화됩니다.</p>
+<p id="ol-control-status" role="status" aria-live="polite">명령 결과가 없습니다.</p>
+<p class="minor">숫자만 수정해도 송신되지는 않습니다. 측정 시작을 눌러야 전송합니다. 각 숫자의 의미와 실제 허용 범위는 기존 보드 명령 규칙을 따릅니다. cstop은 Cshot 측정 중지이며 DAC 출력 차단이나 비상정지가 아닙니다. 결과 미확인 시 자동 재송하지 않습니다.</p></section>
 <div id="data-mode" class="mode">아직 수신한 데이터가 없습니다.</div><div id="freshness">새 측정값을 기다립니다.</div>
 <div class="cards"><section class="card"><div class="label">거리 (mm)</div><div class="value" id="v-dist">—</div></section><section class="card"><div class="label">Amplitude</div><div class="value" id="v-amp">—</div></section><section class="card"><div class="label">ToF 온도 (°C)</div><div class="value" id="v-tof">—</div></section><section class="card"><div class="label">LD 온도 (°C)</div><div class="value" id="v-ld">—</div></section><section class="card"><div class="label">FET 온도 (°C)</div><div class="value" id="v-fet">—</div></section><section class="card"><div class="label">SHOT 번호</div><div class="value" id="v-shot">—</div></section></div>
 <div class="controls"><button id="clear-chart" type="button">화면 기록 지우기</button></div><div class="minor">최근 180개의 서로 다른 SHOT을 표시합니다. 중계 주기 내의 중간 SHOT은 생략됩니다. 전체 기록은 PC에 남습니다.</div>
@@ -112,33 +123,50 @@ let seenPackets=new Set();
 const number=v=>typeof v==='number' && Number.isFinite(v)?v:null;
 const text=(v,max=100)=>typeof v==='string'?v.slice(0,max):'';
 
-// Remote control v2: fixed commands, short-lived requests, explicit PC session.
+// Remote control RC3: editable numeric arguments; short-lived, session-targeted requests.
 const CONTROL='control-v2', RESULT='control-result-v2', PRESENCE='control-presence-v2';
 let peer=null, pending=null, controlBusy=false, controlSeen=new Set();
+// UI/transport bounds only; firmware parameter meanings/ranges are unchanged.
+function allowedRemoteCommand(command){
+  if(command==='cstop')return true;
+  if(typeof command!=='string' || command.length>100)return false;
+  const m=/^cshot ([0-9]{1,10}) ([0-9]{1,10}) ([0-9]{1,10})$/.exec(command);
+  return !!m && m.slice(1).every(v=>Number.isSafeInteger(Number(v)) && Number(v)<=2147483647);
+}
+function startCommand(){
+  const values=['arg1','arg2','arg3'].map(id=>$(id).value.trim());
+  const cmd='cshot '+values.join(' ');
+  if(!allowedRemoteCommand(cmd))throw new Error('숫자 세 칸에 각각 0~2147483647 범위의 정수를 입력하세요. 실제 허용 범위는 보드 펌웨어 기준입니다.');
+  return 'cshot '+values.map(Number).join(' ');
+}
+function previewCommand(){
+  try{$('command-preview').textContent=startCommand();}
+  catch(e){$('command-preview').textContent=e.message;}
+}
 function controlStatus(s){$('control-status').textContent=s;}
 function controlReset(){
   peer=null;controlBusy=false;
   if(pending){clearTimeout(pending.timer);pending=null;}
-  controlStatus('명령 결과가 없습니다. 연결 해제 시 진행 중 요청의 결과는 미확인입니다.');
+  controlStatus('명령 결과가 없습니다. 연결 해제 시 진행 중 요청의 결과는 미확인입니다.');controlButtons();
 }
 function controlButtons(){
   if(ROLE!=='phone')return;
   const fresh=peer && Date.now()-peer.at<5000;
   const usable=ready && fresh && peer.enabled && peer.serial && peer.mode==='live';
-  $('start').disabled=!usable || !!pending;
+  $('start').disabled=!usable || !peer?.parameterized || !!pending;
   // Stop stays available while a start is pending; no automatic retries.
   $('stop').disabled=!usable || !!(pending && pending.command==='cstop');
   $('control-peer').textContent=!fresh?'PC 연결 상태를 기다립니다.':
-    'PC: '+(peer.enabled?'원격 제어 허용':'원격 제어 꺼짐')+' · UART '+(peer.serial?'연결됨':'미연결')+' · '+(peer.mode==='live'?'실측 모드':'가짜 데이터 모드');
+    'PC: '+(peer.enabled?'원격 제어 허용':'원격 제어 꺼짐')+' · UART '+(peer.serial?'연결됨':'미연결')+' · '+(peer.mode==='live'?'실측 모드':'가짜 데이터 모드')+(peer.parameterized?' · 숫자 변경형 PC':' · PC 파일을 RC3 버전으로 교체해야 숫자 변경 시작이 가능합니다.');
 }
 async function presence(){
   controlButtons();
   if(ROLE!=='pc' || !ready || !channel)return;
-  try{await channel.send({type:'broadcast',event:PRESENCE,payload:{schema:PRESENCE,pc:sessionId,enabled:$('allow-control').checked,serial:!!window.OPTRecipeConsole?.connected(),mode}});}catch(e){}
+  try{await channel.send({type:'broadcast',event:PRESENCE,payload:{schema:PRESENCE,pc:sessionId,enabled:$('allow-control').checked,serial:!!window.OPTRecipeConsole?.connected(),parameterized:true,mode}});}catch(e){}
 }
 async function commandRequest(command){
   controlButtons();
-  if(!['cshot 3 500 0','cstop'].includes(command) || !ready || !peer || Date.now()-peer.at>=5000 || !peer.enabled || !peer.serial || peer.mode!=='live'){
+  if(!allowedRemoteCommand(command) || !ready || !peer || Date.now()-peer.at>=5000 || !peer.enabled || !peer.serial || peer.mode!=='live'){
     controlStatus('PC의 원격 제어 허용·UART 연결·실측 모드를 확인하세요.');return;
   }
   if(pending && (command!=='cstop' || pending.command==='cstop'))return;
@@ -164,7 +192,7 @@ async function handleControl(p){
   if(controlSeen.size>1000)controlSeen.delete(controlSeen.values().next().value);
   const mine=generation,ch=channel;
   let ok=false,message='';
-  if(!['cshot 3 500 0','cstop'].includes(p.command))message='허용하지 않은 명령을 거부했습니다.';
+  if(!allowedRemoteCommand(p.command))message='허용하지 않은 명령을 거부했습니다.';
   else if(typeof p.at!=='number' || !Number.isFinite(p.at) || Date.now()-p.at>5000 || p.at-Date.now()>5000)message='요청 유효시간이 지났거나 기기 시각이 맞지 않습니다. 실행하지 않았습니다.';
   else if(!ready || !$('allow-control').checked)message='PC에서 원격 제어를 허용하지 않았습니다.';
   else if(mode!=='live')message='가짜 데이터 모드에서는 보드 명령을 보내지 않습니다.';
@@ -189,7 +217,9 @@ function handleResult(p){
   controlStatus(p.command+' · '+text(p.message,300));controlButtons();
 }
 if(ROLE==='phone'){
-  $('start').addEventListener('click',()=>commandRequest('cshot 3 500 0'));
+  $('start').addEventListener('click',()=>{try{commandRequest(startCommand());}catch(e){controlStatus(e.message);}});
+  for(const id of ['arg1','arg2','arg3'])$(id).addEventListener('input',previewCommand);
+  previewCommand();
   $('stop').addEventListener('click',()=>commandRequest('cstop'));
 }else $('allow-control').addEventListener('change',presence);
 setInterval(presence,1000);
