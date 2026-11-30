@@ -3,7 +3,7 @@
 #ol-relay *{box-sizing:border-box}#ol-relay summary{font-size:16px;font-weight:700;cursor:pointer}#ol-relay .ol-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}#ol-relay label{display:block;font-size:12px}#ol-relay input:not([type=checkbox]){display:block;width:100%!important;min-height:38px;padding:7px;border:1px solid #b8c5d5;border-radius:4px;background:#fff;color:#172333}#ol-relay button{min-height:38px;padding:6px 12px;border:1px solid #aebed1;border-radius:4px;background:#f4f7fb;color:#172333;font:inherit;cursor:pointer}#ol-relay button:disabled{opacity:.5;cursor:default}#ol-relay .ol-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}#ol-relay .ol-note{font-size:12px;color:#526177;margin:7px 0}#ol-relay #ol-status{font-weight:650;white-space:pre-wrap;overflow-wrap:anywhere;padding:7px 0}#ol-relay .ol-stats{font-size:12px;line-height:1.8;font-variant-numeric:tabular-nums}#ol-relay #ol-error{color:#a52626;white-space:pre-wrap;overflow-wrap:anywhere}#ol-relay input[type=checkbox]{width:auto;min-height:0}#ol-relay #ol-forget{font-size:12px} @media(max-width:650px){#ol-relay .ol-grid{grid-template-columns:1fr}#ol-relay{margin:8px;padding:10px}}
 
 body{margin:0;background:#edf1f5;color:#172333;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1100px;margin:auto;padding:8px}h1{font-size:20px;margin:8px 4px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.card,.plot,.volts{background:white;border:1px solid #bcc8d6;border-radius:6px;padding:12px}.card .value{font-size:26px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.card .label,.minor{font-size:12px;color:#526177}.mode{padding:10px;border:1px solid #bcc8d6;background:white;margin:8px 0;font-weight:700}.mode.demo{background:#fff5d8;color:#785400;border-color:#c79837}.mode.live{background:#e8f2ff;color:#174c8c}.plots{display:grid;gap:8px}.plot h2,.volts h2{font-size:14px;margin:0 0 8px}.canvas-wrap{position:relative;height:220px}.volts{margin:8px 0;overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:7px;border-bottom:1px solid #d5dde7;text-align:right}th:first-child,td:first-child{text-align:left}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.controls button{padding:8px 12px;border:1px solid #aebed1;border-radius:4px;background:white;cursor:pointer}#freshness{font-size:12px;white-space:pre-wrap}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:500px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card .value{font-size:24px}}
-</style><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script></head><body><main><h1>OPT3101 · 휴대폰 실시간 조회</h1><section id="ol-relay" aria-label="Supabase リレー"><details open><summary>휴대폰 조회 · 연결 설정</summary>
+</style><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script></head><body><section id="ol-control" style="border:1px solid #bcc8d6;padding:12px;margin:10px;border-radius:6px"><h2 style="font-size:17px">휴대폰 원격 측정 제어</h2><p id="ol-control-peer">PC 연결 상태를 기다립니다.</p><div class="ol-actions"><button type="button" id="ol-start" disabled>측정 시작 · cshot 3 500 0</button> <button type="button" id="ol-stop" disabled>측정 중지 · cstop</button></div><p id="ol-control-status" role="status" aria-live="polite">명령 결과가 없습니다.</p><p>시작은 cshot 3 500 0, 측정 중지는 cstop만 전송합니다. cstop은 DAC 출력 차단이나 비상정지가 아닙니다. PC·UART·인터넷 연결이 필요합니다. 결과 미확인 시 자동 재송하지 않습니다.</p></section><main><h1>OPT3101 · 휴대폰 실시간 조회</h1><section id="ol-relay" aria-label="Supabase リレー"><details open><summary>휴대폰 조회 · 연결 설정</summary>
 <p class="ol-note">PC와 휴대폰에서 같은 계정으로 로그인하세요. 비공개 채널: <b>opt3101-live</b> · 실제 측정값과 가짜 테스트 데이터는 구분됩니다.</p>
 <form id="ol-form"><div class="ol-grid">
 <label>Supabase Project URL<input id="ol-url" type="url" placeholder="https://프로젝트.supabase.co" autocomplete="off" required></label>
@@ -12,7 +12,7 @@ body{margin:0;background:#edf1f5;color:#172333;font:14px/1.5 -apple-system,Blink
 <label>비밀번호<input id="ol-password" type="password" autocomplete="current-password" required></label>
 </div><p class="ol-note"><label><input id="ol-remember" type="checkbox" checked> 이 기기에 URL·공개 키·이메일만 기억합니다. 비밀번호와 로그인 토큰은 저장하지 않습니다.</label></p>
 <div class="ol-actions"><button id="ol-connect" type="submit">로그인 · 수신 연결</button><button id="ol-disconnect" type="button" disabled>로그아웃 · 연결 해제</button><button id="ol-forget" type="button">저장 설정 지우기</button></div></form>
-<p class="ol-note">이 화면은 조회 전용입니다. 보드 명령을 보내지 않습니다. 휴대폰 화면을 켜 둔 상태로 사용하세요. 백그라운드에서는 브라우저가 수신을 멈출 수 있습니다.</p>
+<p class="ol-note">이 화면에서는 고정된 측정 시작·중지 명령을 PC에 요청할 수 있습니다. 휴대폰 화면을 켜 둔 상태로 사용하세요. 백그라운드에서는 브라우저가 수신을 멈출 수 있습니다.</p>
 </details><div id="ol-status" role="status" aria-live="polite">연결하지 않았습니다.</div><div id="ol-error" role="alert"></div><div class="ol-stats" id="ol-stats">채널: opt3101-live</div></section>
 <div id="data-mode" class="mode">아직 수신한 데이터가 없습니다.</div><div id="freshness">새 측정값을 기다립니다.</div>
 <div class="cards"><section class="card"><div class="label">거리 (mm)</div><div class="value" id="v-dist">—</div></section><section class="card"><div class="label">Amplitude</div><div class="value" id="v-amp">—</div></section><section class="card"><div class="label">ToF 온도 (°C)</div><div class="value" id="v-tof">—</div></section><section class="card"><div class="label">LD 온도 (°C)</div><div class="value" id="v-ld">—</div></section><section class="card"><div class="label">FET 온도 (°C)</div><div class="value" id="v-fet">—</div></section><section class="card"><div class="label">SHOT 번호</div><div class="value" id="v-shot">—</div></section></div>
@@ -111,6 +111,89 @@ let sessionId='';
 let seenPackets=new Set();
 const number=v=>typeof v==='number' && Number.isFinite(v)?v:null;
 const text=(v,max=100)=>typeof v==='string'?v.slice(0,max):'';
+
+// Remote control v2: fixed commands, short-lived requests, explicit PC session.
+const CONTROL='control-v2', RESULT='control-result-v2', PRESENCE='control-presence-v2';
+let peer=null, pending=null, controlBusy=false, controlSeen=new Set();
+function controlStatus(s){$('control-status').textContent=s;}
+function controlReset(){
+  peer=null;controlBusy=false;
+  if(pending){clearTimeout(pending.timer);pending=null;}
+  controlStatus('명령 결과가 없습니다. 연결 해제 시 진행 중 요청의 결과는 미확인입니다.');
+}
+function controlButtons(){
+  if(ROLE!=='phone')return;
+  const fresh=peer && Date.now()-peer.at<5000;
+  const usable=ready && fresh && peer.enabled && peer.serial && peer.mode==='live';
+  $('start').disabled=!usable || !!pending;
+  // Stop stays available while a start is pending; no automatic retries.
+  $('stop').disabled=!usable || !!(pending && pending.command==='cstop');
+  $('control-peer').textContent=!fresh?'PC 연결 상태를 기다립니다.':
+    'PC: '+(peer.enabled?'원격 제어 허용':'원격 제어 꺼짐')+' · UART '+(peer.serial?'연결됨':'미연결')+' · '+(peer.mode==='live'?'실측 모드':'가짜 데이터 모드');
+}
+async function presence(){
+  controlButtons();
+  if(ROLE!=='pc' || !ready || !channel)return;
+  try{await channel.send({type:'broadcast',event:PRESENCE,payload:{schema:PRESENCE,pc:sessionId,enabled:$('allow-control').checked,serial:!!window.OPTRecipeConsole?.connected(),mode}});}catch(e){}
+}
+async function commandRequest(command){
+  controlButtons();
+  if(!['cshot 3 500 0','cstop'].includes(command) || !ready || !peer || Date.now()-peer.at>=5000 || !peer.enabled || !peer.serial || peer.mode!=='live'){
+    controlStatus('PC의 원격 제어 허용·UART 연결·실측 모드를 확인하세요.');return;
+  }
+  if(pending && (command!=='cstop' || pending.command==='cstop'))return;
+  if(pending)clearTimeout(pending.timer);
+  const id=globalThis.crypto?.randomUUID?.() || Date.now()+'-'+Math.random().toString(36).slice(2);
+  const request={schema:CONTROL,id,pc:peer.pc,phone:sessionId,command,at:Date.now()};
+  const mine=generation;
+  pending={id,command,timer:setTimeout(()=>{
+    if(pending?.id!==id)return;
+    pending=null;controlStatus('PCから結果が届きませんでした。実行された可能性もあります。PC画面を確認してください。自動再送はしません。');controlButtons();
+  },10000)};
+  controlStatus(command+' の送信を要求しています…');controlButtons();
+  try{
+    const result=await channel.send({type:'broadcast',event:CONTROL,payload:request});
+    if(mine!==generation || pending?.id!==id)return;
+    controlStatus(result==='ok'?command+'：서버 접수됨. PC의 UART 송신 결과를 기다립니다.':command+'：중계 확인 실패. 실행 여부는 미확인입니다. PC 결과를 기다립니다.');
+  }catch(e){if(mine===generation && pending?.id===id)controlStatus('중계 오류입니다. 실행 여부는 미확인입니다. PC 결과를 기다립니다.');}
+}
+async function handleControl(p){
+  if(!p || p.schema!==CONTROL || p.pc!==sessionId || typeof p.id!=='string' || p.id.length>100 || typeof p.phone!=='string' || p.phone.length>100)return;
+  if(controlSeen.has(p.id))return;
+  controlSeen.add(p.id);
+  if(controlSeen.size>1000)controlSeen.delete(controlSeen.values().next().value);
+  const mine=generation,ch=channel;
+  let ok=false,message='';
+  if(!['cshot 3 500 0','cstop'].includes(p.command))message='허용하지 않은 명령을 거부했습니다.';
+  else if(typeof p.at!=='number' || !Number.isFinite(p.at) || Date.now()-p.at>5000 || p.at-Date.now()>5000)message='요청 유효시간이 지났거나 기기 시각이 맞지 않습니다. 실행하지 않았습니다.';
+  else if(!ready || !$('allow-control').checked)message='PC에서 원격 제어를 허용하지 않았습니다.';
+  else if(mode!=='live')message='가짜 데이터 모드에서는 보드 명령을 보내지 않습니다.';
+  else if(!window.OPTRecipeConsole?.connected())message='PC UART가 연결되지 않았습니다.';
+  else if(controlBusy && p.command!=='cstop')message='다른 원격 명령을 처리 중입니다.';
+  else{
+    controlBusy=true;
+    try{
+      // Re-use existing serialized/logged/guarded command path; never write UART directly.
+      ok=!!(await doSend(p.command,{silentFail:true,source:'phone-remote'}));
+      message=ok?'PC의 UART 송신을 완료했습니다. 보드 실행 성공·실제 정지는 별도 확인해야 합니다.':'PC에서 송신이 차단되었거나 실패했습니다. PC 기록을 확인하세요.';
+    }catch(e){message='PC 송신 중 오류가 발생했습니다. 실행 여부를 확인하세요.';}
+    finally{controlBusy=false;}
+  }
+  controlStatus(p.command+' · '+message);
+  if(mine!==generation || !ch)return;
+  try{await ch.send({type:'broadcast',event:RESULT,payload:{schema:RESULT,id:p.id,phone:p.phone,pc:sessionId,command:p.command,ok,message}});}catch(e){}
+}
+function handleResult(p){
+  if(!p || p.schema!==RESULT || p.phone!==sessionId || !pending || p.id!==pending.id || p.pc!==peer?.pc)return;
+  clearTimeout(pending.timer);pending=null;
+  controlStatus(p.command+' · '+text(p.message,300));controlButtons();
+}
+if(ROLE==='phone'){
+  $('start').addEventListener('click',()=>commandRequest('cshot 3 500 0'));
+  $('stop').addEventListener('click',()=>commandRequest('cstop'));
+}else $('allow-control').addEventListener('change',presence);
+setInterval(presence,1000);
+
 function status(s){ $('status').textContent=s; }
 function error(s){ $('error').textContent=s || ''; }
 function setButtons(){
@@ -219,7 +302,7 @@ function receive(p){
   showStats();
 }
 async function disconnect(){
-  generation++;ready=false;active=false;connecting=false;busy=false;
+  generation++;ready=false;active=false;connecting=false;busy=false;controlReset();
   const old=client, oldChannel=channel;client=null;channel=null;
   latestShot=null;latestVchk=null;lastPayload=null;lastRx=0;
   if(timer){clearInterval(timer);timer=null;}
@@ -251,11 +334,18 @@ async function connect(ev){
       if(event==='SIGNED_OUT' && mine===generation && active){ready=false;status('인증이 종료되었습니다. 연결을 해제하고 다시 로그인하세요.');setButtons();}
     });
     channel=local.channel(TOPIC,{config:{private:true,broadcast:{ack:true,self:false}}});
-    if(ROLE==='phone')channel.on('broadcast',{event:EVENT},({payload})=>receive(payload));
+    if(ROLE==='phone'){
+      channel.on('broadcast',{event:EVENT},({payload})=>receive(payload));
+      channel.on('broadcast',{event:PRESENCE},({payload:p})=>{
+        if(p?.schema!==PRESENCE || typeof p.pc!=='string')return;
+        peer={...p,at:Date.now()};controlButtons();
+      });
+      channel.on('broadcast',{event:RESULT},({payload})=>handleResult(payload));
+    }else channel.on('broadcast',{event:CONTROL},({payload})=>handleControl(payload));
     active=true;connecting=false;
     channel.subscribe((state,err)=>{
       if(mine!==generation)return;
-      ready=state==='SUBSCRIBED';setButtons();
+      ready=state==='SUBSCRIBED';setButtons();presence();
       if(ready){
         error('');status(ROLE==='pc'?(mode==='demo'?'연결됨 · 가짜 테스트 데이터 송신 중입니다.':'연결됨 · 실측 데이터를 기다립니다. 기존 장치 연결 후 측정을 시작하세요.'):'비공개 채널에 연결했습니다. PC 데이터를 기다립니다.');
       }else{
