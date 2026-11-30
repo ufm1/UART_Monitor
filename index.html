@@ -1,15 +1,15 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OPT3101 휴대폰 조회 · RC4 숫자 변경형</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OPT3101 휴대폰 조회 · RC6 숫자 변경형</title><style>
 #ol-relay{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172333;background:#fff;border:1px solid #bcc8d6;border-radius:6px;margin:10px;padding:12px;position:relative;z-index:2}
 #ol-relay *{box-sizing:border-box}#ol-relay summary{font-size:16px;font-weight:700;cursor:pointer}#ol-relay .ol-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}#ol-relay label{display:block;font-size:12px}#ol-relay input:not([type=checkbox]){display:block;width:100%!important;min-height:38px;padding:7px;border:1px solid #b8c5d5;border-radius:4px;background:#fff;color:#172333}#ol-relay button{min-height:38px;padding:6px 12px;border:1px solid #aebed1;border-radius:4px;background:#f4f7fb;color:#172333;font:inherit;cursor:pointer}#ol-relay button:disabled{opacity:.5;cursor:default}#ol-relay .ol-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}#ol-relay .ol-note{font-size:12px;color:#526177;margin:7px 0}#ol-relay #ol-status{font-weight:650;white-space:pre-wrap;overflow-wrap:anywhere;padding:7px 0}#ol-relay .ol-stats{font-size:12px;line-height:1.8;font-variant-numeric:tabular-nums}#ol-relay #ol-error{color:#a52626;white-space:pre-wrap;overflow-wrap:anywhere}#ol-relay input[type=checkbox]{width:auto;min-height:0}#ol-relay #ol-forget{font-size:12px} @media(max-width:650px){#ol-relay .ol-grid{grid-template-columns:1fr}#ol-relay{margin:8px;padding:10px}}
 
 body{margin:0;background:#edf1f5;color:#172333;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1100px;margin:auto;padding:8px}h1{font-size:20px;margin:8px 4px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.card,.plot,.volts{background:white;border:1px solid #bcc8d6;border-radius:6px;padding:12px}.card .value{font-size:26px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.card .label,.minor{font-size:12px;color:#526177}.mode{padding:10px;border:1px solid #bcc8d6;background:white;margin:8px 0;font-weight:700}.mode.demo{background:#fff5d8;color:#785400;border-color:#c79837}.mode.live{background:#e8f2ff;color:#174c8c}.plots{display:grid;gap:8px}.plot h2,.volts h2{font-size:14px;margin:0 0 8px}.canvas-wrap{position:relative;height:220px}.volts{margin:8px 0;overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:7px;border-bottom:1px solid #d5dde7;text-align:right}th:first-child,td:first-child{text-align:left}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.controls button{padding:8px 12px;border:1px solid #aebed1;border-radius:4px;background:white;cursor:pointer}#freshness{font-size:12px;white-space:pre-wrap}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:500px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card .value{font-size:24px}}
 
-/* Editable remote control build RC4 */
+/* Editable remote control build RC6 */
 #ol-control{display:block!important;visibility:visible!important;background:#fff;color:#172333;border:2px solid #2563eb!important;padding:14px!important;margin:12px 0!important;border-radius:6px;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 #ol-control h2{margin:0 0 10px;font-size:18px}#ol-control .args{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#ol-control label{font-size:13px;display:block}#ol-control input:not([type=checkbox]){box-sizing:border-box;width:100%;min-height:46px;padding:8px;font-size:18px;border:1px solid #8e9db0;border-radius:4px}#ol-control .ol-actions{display:flex;gap:10px;margin:12px 0}#ol-control button{flex:1;min-height:52px;padding:10px;font-size:17px;font-weight:700;border:1px solid #2563eb;border-radius:4px;background:#2563eb;color:white}#ol-control #ol-stop{background:#fff;color:#a52626;border-color:#a52626}#ol-control button:disabled{opacity:.55;cursor:not-allowed}#ol-command-preview{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:8px;background:#edf1f5}#ol-control p{overflow-wrap:anywhere}#ol-control .minor{font-size:12px}
 
 #ol-control select{display:block;width:100%;min-height:44px;padding:8px;background:white;color:#172333;border:1px solid #b8c5d5;border-radius:4px}#ol-control h3{font-size:16px}#ol-control hr{border:0;border-top:1px solid #bcc8d6;margin:16px 0}
-</style><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script></head><body><main><h1>OPT3101 · 휴대폰 실시간 조회</h1><section id="ol-relay" aria-label="Supabase リレー"><details open><summary>휴대폰 조회 · 연결 설정</summary>
+</style><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script></head><body><main><h1>OPT3101 · 휴대폰 실시간 조회</h1><section id="ol-relay" aria-label="Supabase 실시간 중계"><details open><summary>휴대폰 조회 · 연결 설정</summary>
 <p class="ol-note">PC와 휴대폰에서 같은 계정으로 로그인하세요. 비공개 채널: <b>opt3101-live</b> · 실제 측정값과 가짜 테스트 데이터는 구분됩니다.</p>
 <form id="ol-form"><div class="ol-grid">
 <label>Supabase Project URL<input id="ol-url" type="url" placeholder="https://프로젝트.supabase.co" autocomplete="off" required></label>
@@ -20,7 +20,7 @@ body{margin:0;background:#edf1f5;color:#172333;font:14px/1.5 -apple-system,Blink
 <div class="ol-actions"><button id="ol-connect" type="submit">로그인 · 수신 연결</button><button id="ol-disconnect" type="button" disabled>로그아웃 · 연결 해제</button><button id="ol-forget" type="button">저장 설정 지우기</button></div></form>
 <p class="ol-note">이 화면에서는 숫자를 수정한 cshot 명령과 cstop 명령을 PC에 요청할 수 있습니다. 휴대폰 화면을 켜 둔 상태로 사용하세요. 백그라운드에서는 브라우저가 수신을 멈출 수 있습니다.</p>
 </details><div id="ol-status" role="status" aria-live="polite">연결하지 않았습니다.</div><div id="ol-error" role="alert"></div><div class="ol-stats" id="ol-stats">채널: opt3101-live</div></section>
-<section id="ol-control" aria-label="휴대폰 측정 제어"><h2>측정 시작 · 중지 <small>RC4 · SubVD·전류 설정형</small></h2>
+<section id="ol-control" aria-label="휴대폰 측정 제어"><h2>측정 시작 · 중지 <small>RC6 · 데이터 절약형</small></h2>
 <div class="args"><label>프레임 수 (1~31)<input id="ol-arg1" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="10" value="3" autocomplete="off"></label><label>주기 (ms)<input id="ol-arg2" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="10" value="500" autocomplete="off"></label><label>반복 횟수 (0=무한)<input id="ol-arg3" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="10" value="0" autocomplete="off"></label></div>
 <p>시작 시 보낼 명령입니다.</p><code id="ol-command-preview">cshot 3 500 0</code>
 <div class="ol-actions"><button type="button" id="ol-start" disabled>측정 시작</button><button type="button" id="ol-stop" disabled>측정 중지 · cstop</button></div>
@@ -39,7 +39,7 @@ body{margin:0;background:#edf1f5;color:#172333;font:14px/1.5 -apple-system,Blink
 <p class="minor">숫자만 수정해도 송신되지는 않습니다. 측정 시작을 눌러야 전송합니다. 각 숫자의 의미와 실제 허용 범위는 기존 보드 명령 규칙을 따릅니다. cstop은 Cshot 측정 중지이며 DAC 출력 차단이나 비상정지가 아닙니다. 결과 미확인 시 자동 재송하지 않습니다.</p></section>
 <div id="data-mode" class="mode">아직 수신한 데이터가 없습니다.</div><div id="freshness">새 측정값을 기다립니다.</div>
 <div class="cards"><section class="card"><div class="label">거리 (mm)</div><div class="value" id="v-dist">—</div></section><section class="card"><div class="label">Amplitude</div><div class="value" id="v-amp">—</div></section><section class="card"><div class="label">ToF 온도 (°C)</div><div class="value" id="v-tof">—</div></section><section class="card"><div class="label">LD 온도 (°C)</div><div class="value" id="v-ld">—</div></section><section class="card"><div class="label">FET 온도 (°C)</div><div class="value" id="v-fet">—</div></section><section class="card"><div class="label">SHOT 번호</div><div class="value" id="v-shot">—</div></section></div>
-<div class="controls"><button id="clear-chart" type="button">화면 기록 지우기</button></div><div class="minor">최근 180개의 서로 다른 SHOT을 표시합니다. 중계 주기 내의 중간 SHOT은 생략됩니다. 전체 기록은 PC에 남습니다.</div>
+<div class="controls"><button id="clear-chart" type="button">화면 기록 지우기</button></div><div class="minor">RC6 · 기본 0.5초 간격으로 최신값을 받으며 최근 180개의 서로 다른 SHOT을 표시합니다. 원본 표본이 0.5초보다 빠르면 휴대폰에는 구간 최신값이 표시됩니다. 전체 기록은 PC에서 CSV로 저장하세요. 화면 숨김 시 조회 중계를 쉬며 보드 측정은 자동 중지되지 않습니다.</div>
 <div class="plots"><section class="plot"><h2>거리 · mm</h2><div class="canvas-wrap"><canvas id="chart-dist" role="img" aria-label="거리 · mm"></canvas></div></section><section class="plot"><h2>Amplitude</h2><div class="canvas-wrap"><canvas id="chart-amp" role="img" aria-label="Amplitude"></canvas></div></section><section class="plot"><h2>온도 · °C</h2><div class="canvas-wrap"><canvas id="chart-temp" role="img" aria-label="온도 · °C"></canvas></div></section></div>
 <section class="volts"><h2>전압 · VCHK 최신값</h2><p class="minor">이 값은 원본이 제공하는 환산값입니다. 단위는 mV이며, pin은 ADC 핀 값, source는 원본 환산값입니다. 갱신 시각을 확인하세요.</p><table><thead><tr><th>항목</th><th>pin (mV)</th><th>source (mV)</th><th>상태</th></tr></thead><tbody id="voltage-rows"></tbody></table></section>
 <div class="sr-only" id="accessible-latest" aria-live="polite"></div><p class="minor">이 화면은 현재 연결 이후의 데이터만 받습니다. 과거 이력을 서버에 저장하거나 조회하지 않습니다. 화면을 끄거나 다른 앱으로 전환하면 수신이 정지할 수 있습니다.</p></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8/dist/umd/supabase.js"></script><script>
@@ -125,7 +125,7 @@ el('clear-chart').addEventListener('click',clear);
 (function(){
 'use strict';
 const ROLE="phone";
-const TOPIC='opt3101-live', EVENT='telemetry', STORAGE='opt3101_relay_config_v1';
+const TOPIC='opt3101-live', EVENT='telemetry-rc6', STORAGE='opt3101_relay_config_v1';
 const $=id=>document.getElementById('ol-'+id);
 let client=null, channel=null, ready=false, active=false, connecting=false, generation=0;
 let mode='live', latestShot=null, latestVchk=null, version=0, sentVersion=0, busy=false;
@@ -135,8 +135,8 @@ let seenPackets=new Set();
 const number=v=>typeof v==='number' && Number.isFinite(v)?v:null;
 const text=(v,max=100)=>typeof v==='string'?v.slice(0,max):'';
 
-// Remote control RC4: editable numeric arguments; short-lived, session-targeted requests.
-const CONTROL='control-v2', RESULT='control-result-v2', PRESENCE='control-presence-v2';
+// Remote control RC6: editable numeric arguments; short-lived, session-targeted requests.
+const CONTROL='control-rc6', RESULT='control-result-rc6', PRESENCE='control-presence-rc6';
 let peer=null, pending=null, controlBusy=false, controlSeen=new Set();
 // UI/transport bounds only; firmware parameter meanings/ranges are unchanged.
 function allowedRemoteCommand(command){
@@ -196,26 +196,95 @@ function controlReset(){
 }
 function controlButtons(){
   if(ROLE!=='phone')return;
-  const fresh=peer && Date.now()-peer.at<5000;
-  const usable=ready && fresh && peer.enabled && peer.serial && peer.mode==='live';
+  const fresh=peer && Date.now()-peer.at<20000;
+  const usable=ready && !document.hidden && fresh && peer.enabled && peer.serial && peer.mode==='live';
   $('start').disabled=!usable || !peer?.parameterized || !!pending;
   for(const id of ['subvd-apply','cur-apply'])$(id).disabled=!usable || !peer?.settings || !!pending;
   // Stop stays available while a start is pending; no automatic retries.
   $('stop').disabled=!usable || !!(pending && pending.command==='cstop');
   $('control-peer').textContent=!fresh?'PC 연결 상태를 기다립니다.':
-    'PC: '+(peer.enabled?'원격 제어 허용':'원격 제어 꺼짐')+' · UART '+(peer.serial?'연결됨':'미연결')+' · '+(peer.mode==='live'?'실측 모드':'가짜 데이터 모드')+(peer.parameterized?(peer.settings?' · RC4 설정 지원':' · SubVD·전류 적용에는 RC4 PC 파일이 필요합니다.'):' · PC 파일을 RC4 버전으로 교체해야 숫자 변경 시작이 가능합니다.');
+    'PC: '+(peer.enabled?'원격 제어 허용':'원격 제어 꺼짐')+' · UART '+(peer.serial?'연결됨':'미연결')+' · '+(peer.mode==='live'?'실측 모드':'가짜 데이터 모드')+(peer.parameterized?(peer.settings?' · RC6 설정 지원':' · SubVD·전류 적용에는 RC6 PC 파일이 필요합니다.'):' · PC 파일을 RC6 버전으로 교체해야 숫자 변경 시작이 가능합니다.');
+}
+// RC6: visible-viewer leases, coalesced status, lossless compact transport.
+const WATCH='viewer-rc6', DATA_INTERVAL=500, HEARTBEAT_INTERVAL=15000;
+const WATCH_INTERVAL=30000, WATCH_TTL=70000;
+let viewers=new Map(), lastWatch=0, watchBusy=false;
+let lastDataTx=0, lastPresenceTx=0, lastPresenceKey='', presenceBusy=false;
+let sentShot=null, sentVchk=null, forceSnapshot=false, wireCount=0, wireBytes=0;
+let rxStream='', rxShot=null, rxVchk=null;
+const shotFields=['physicalShot','virtualShot','channel','distMm','amp','amb','tCh0C','ldTempC','fetTempC','flags'];
+const voltageKeys=['VB1_W','VB2_W','VT1_W','VB1_L','VB2_L','VT1_L'];
+function viewerCount(){
+  const now=Date.now();
+  for(const [id,t] of viewers)if(now-t>=WATCH_TTL)viewers.delete(id);
+  return viewers.size;
+}
+function pcState(){
+  return {schema:PRESENCE,pc:sessionId,enabled:!!$('allow-control')?.checked,
+    serial:!!window.OPTRecipeConsole?.connected(),parameterized:true,settings:true,mode};
+}
+function peerUpdate(p){
+  if(!p || p.schema!==PRESENCE || typeof p.pc!=='string')return;
+  peer={...p,at:Date.now()};controlButtons();
+}
+function accountWire(p){
+  wireCount++;wireBytes+=new TextEncoder().encode(JSON.stringify(p)).length;
+}
+async function requestWatch(force=false,visible=!document.hidden){
+  if(ROLE!=='phone' || !ready || !channel || watchBusy)return;
+  if(!force && (!visible || Date.now()-lastWatch<WATCH_INTERVAL))return;
+  const mine=generation,ch=channel;
+  const p={v:6,id:sessionId,on:!!visible};
+  watchBusy=true;lastWatch=Date.now();accountWire(p);
+  try{await ch.send({type:'broadcast',event:WATCH,payload:p});}catch(e){}
+  finally{if(mine===generation)watchBusy=false;}
+}
+function handleWatch(p){
+  if(!p || p.v!==6 || typeof p.id!=='string' || !p.id || p.id.length>100 || typeof p.on!=='boolean')return;
+  if(!p.on){viewers.delete(p.id);return;}
+  viewerCount();
+  const isNew=!viewers.has(p.id);
+  if(isNew && viewers.size>=100)return;
+  viewers.set(p.id,Date.now());
+  if(isNew){forceSnapshot=true;lastDataTx=0;lastPresenceTx=0;}
+}
+function packShot(s){return [s.at,...shotFields.map(k=>s.data[k])];}
+function unpackShot(a){
+  if(!Array.isArray(a) || a.length!==11 || !Number.isFinite(a[0]))return null;
+  const data={};shotFields.forEach((k,i)=>data[k]=k==='flags'?text(a[i+1]):number(a[i+1]));
+  return {at:a[0],data};
+}
+function packVchk(s){
+  const a=[s.at,s.data.sampleIndex];
+  for(const k of voltageKeys)a.push(s.data[k+'_pinMv'],s.data[k+'_sourceMv'],s.data[k+'_error']);
+  return a;
+}
+function unpackVchk(a){
+  if(!Array.isArray(a) || a.length!==20 || !Number.isFinite(a[0]))return null;
+  const data={sampleIndex:number(a[1])};
+  voltageKeys.forEach((k,i)=>{
+    data[k+'_pinMv']=number(a[2+i*3]);data[k+'_sourceMv']=number(a[3+i*3]);data[k+'_error']=text(a[4+i*3]);
+  });
+  return {at:a[0],data};
 }
 async function presence(){
   controlButtons();
-  if(ROLE!=='pc' || !ready || !channel)return;
-  try{await channel.send({type:'broadcast',event:PRESENCE,payload:{schema:PRESENCE,pc:sessionId,enabled:$('allow-control').checked,serial:!!window.OPTRecipeConsole?.connected(),parameterized:true,settings:true,mode}});}catch(e){}
+  if(ROLE!=='pc' || !ready || !channel || !viewerCount() || busy || presenceBusy)return;
+  const p=pcState(), key=JSON.stringify(p), now=Date.now();
+  if(key===lastPresenceKey && now-lastPresenceTx<HEARTBEAT_INTERVAL)return;
+  const mine=generation,ch=channel;presenceBusy=true;accountWire(p);
+  try{
+    const result=await ch.send({type:'broadcast',event:PRESENCE,payload:p});
+    if(mine===generation && result==='ok'){lastPresenceTx=now;lastPresenceKey=key;}
+  }catch(e){}
+  finally{if(mine===generation)presenceBusy=false;}
 }
 async function commandRequest(command){
   controlButtons();
-  if(!allowedRemoteCommand(command) || !ready || !peer || Date.now()-peer.at>=5000 || !peer.enabled || !peer.serial || peer.mode!=='live'){
+  if(!allowedRemoteCommand(command) || document.hidden || !ready || !peer || Date.now()-peer.at>=20000 || !peer.enabled || !peer.serial || peer.mode!=='live'){
     controlStatus('PC의 원격 제어 허용·UART 연결·실측 모드를 확인하세요.');return;
   }
-  if(/^(subvd|cur) /.test(command) && !peer.settings){controlStatus('PC 파일을 RC4 버전으로 교체하세요.');return;}
+  if(/^(subvd|cur) /.test(command) && !peer.settings){controlStatus('PC 파일을 RC6 버전으로 교체하세요.');return;}
   if(pending && (command!=='cstop' || pending.command==='cstop'))return;
   if(pending)clearTimeout(pending.timer);
   const id=globalThis.crypto?.randomUUID?.() || Date.now()+'-'+Math.random().toString(36).slice(2);
@@ -223,9 +292,9 @@ async function commandRequest(command){
   const mine=generation;
   pending={id,command,timer:setTimeout(()=>{
     if(pending?.id!==id)return;
-    pending=null;controlStatus('PCから結果が届きませんでした。実行された可能性もあります。PC画面を確認してください。自動再送はしません。');controlButtons();
+    pending=null;controlStatus('PC에서 결과가 오지 않았습니다. 실행되었을 가능성이 있으므로 PC를 확인하세요. 자동 재송하지 않습니다.');controlButtons();
   },10000)};
-  controlStatus(command+' の送信を要求しています…');controlButtons();
+  controlStatus(command+' 송신을 요청하고 있습니다…');controlButtons();
   try{
     const result=await channel.send({type:'broadcast',event:CONTROL,payload:request});
     if(mine!==generation || pending?.id!==id)return;
@@ -273,7 +342,10 @@ if(ROLE==='phone'){
   previewSettings();
   $('stop').addEventListener('click',()=>commandRequest('cstop'));
 }else $('allow-control').addEventListener('change',presence);
-setInterval(presence,1000);
+setInterval(()=>{
+  if(ROLE==='phone'){controlButtons();requestWatch();}
+  else{flush();presence();}
+},ROLE==='pc'?100:1000);
 
 function status(s){ $('status').textContent=s; }
 function error(s){ $('error').textContent=s || ''; }
@@ -288,11 +360,11 @@ function setButtons(){
 function formatTime(t){return t?new Date(t).toLocaleTimeString():'—';}
 function showStats(){
   if(ROLE==='pc'){
-    $('stats').textContent='모드: '+(mode==='demo'?'가짜 테스트':'실측')+' · 서버 확인 송신 '+sent+'회 · 실패 '+failures+'회 · 마지막 서버 확인 '+formatTime(lastAck)+' · 최대 2회/초 (최신값). 서버 확인은 휴대폰 수신 확인이 아닙니다.';
+    $('stats').textContent='모드: '+(mode==='demo'?'가짜 테스트':'실측')+' · 서버 확인 송신 '+sent+'회 · 실패 '+failures+'회 · 마지막 서버 확인 '+formatTime(lastAck)+' · RC6 0.5초 갱신 · 조회기 '+viewerCount()+'대 · 중계 시도 '+wireCount+'회 / JSON '+(wireBytes/1024).toFixed(1)+'KiB (명령·프로토콜 비용 제외). 실제 사용량은 Supabase Usage를 확인하세요.';
   }else{
     const elapsed=lastRx?Math.max(0,Math.floor((Date.now()-lastRx)/1000)):null;
-    $('stats').textContent='수신 '+received+'회 · 마지막 수신 '+formatTime(lastRx)+(elapsed===null?'':' · '+elapsed+'초 경과')+' · 채널 '+TOPIC;
-    if(ready && lastRx && elapsed>10){status('수신 대기: 10초 이상 새 데이터가 없습니다. PC 측정·중계 상태를 확인하세요.');}
+    $('stats').textContent='수신 '+received+'회 · 마지막 수신 '+formatTime(lastRx)+(elapsed===null?'':' · '+elapsed+'초 경과')+' · RC6 최신값 0.5초 갱신 · 채널 '+TOPIC;
+    if(ready && lastRx && elapsed>10){status('새 측정값 대기 · '+elapsed+'초 동안 새 데이터가 없습니다. PC 연결 상태는 제어판에서 별도로 확인하세요.');}
     if(window.OPTPhoneView) window.OPTPhoneView.age(lastRx,lastPayload);
   }
 }
@@ -312,8 +384,8 @@ function cleanVchk(s){
   return r;
 }
 window.OPTLiveRelay={
-  onShot(s){if(ROLE==='pc' && active && mode==='live' && s){latestShot={at:Date.now(),data:cleanShot(s)};version++;}},
-  onVchk(s){if(ROLE==='pc' && active && mode==='live' && s){latestVchk={at:Date.now(),data:cleanVchk(s)};version++;}}
+  onShot(s){if(ROLE==='pc' && active && mode==='live' && s){latestShot={at:Date.now(),data:cleanShot(s)};version++;flush();}},
+  onVchk(s){if(ROLE==='pc' && active && mode==='live' && s){latestVchk={at:Date.now(),data:cleanVchk(s)};version++;flush();}}
 };
 function validateConfig(){
   let url;
@@ -345,45 +417,69 @@ function saveConfig(c){
   }catch(e){}
 }
 function switchMode(next){
-  mode=next;latestShot=null;latestVchk=null;version++;sentVersion=version;
+  mode=next;latestShot=null;latestVchk=null;sentShot=null;sentVchk=null;forceSnapshot=true;lastDataTx=0;version++;sentVersion=version;presence();
   setButtons();
   if(ready)status(mode==='demo'?'연결됨 · 가짜 테스트 데이터 송신 중입니다.':'연결됨 · 실측 모드입니다. 새로운 UART 측정값을 기다립니다.');
 }
 async function flush(){
-  if(ROLE!=='pc' || !ready || !channel || busy)return;
+  if(ROLE!=='pc' || !ready || !channel || busy || !viewerCount())return;
+  const now=Date.now();
+  if(now-lastDataTx<DATA_INTERVAL)return;
   if(mode==='demo'){
-    const t=Date.now()/1000;
-    latestShot={at:Date.now(),data:{physicalShot:demoIndex,virtualShot:demoIndex++,channel:0,distMm:800+120*Math.sin(t/2),amp:1200+200*Math.cos(t/3),amb:0,tCh0C:28+0.8*Math.sin(t/8),ldTempC:32+Math.sin(t/10),fetTempC:35+Math.cos(t/12),flags:''}};
+    const t=now/1000;
+    latestShot={at:now,data:{physicalShot:demoIndex,virtualShot:demoIndex++,channel:0,distMm:800+120*Math.sin(t/2),amp:1200+200*Math.cos(t/3),amb:0,tCh0C:28+0.8*Math.sin(t/8),ldTempC:32+Math.sin(t/10),fetTempC:35+Math.cos(t/12),flags:''}};
     version++;
   }
-  if(version===sentVersion || (!latestShot && !latestVchk))return;
-  const mine=generation, ch=channel, sendingVersion=version;
-  const payload={schema:'opt3101-relay-v1',session:sessionId,mode,seq:++seq,pcSentAt:Date.now(),shot:latestShot,vchk:latestVchk};
-  busy=true;
+  const shot=latestShot,vchk=latestVchk;
+  const includeShot=!!shot && (forceSnapshot || shot!==sentShot);
+  const includeVchk=!!vchk && (forceSnapshot || vchk!==sentVchk);
+  if(!includeShot && !includeVchk)return;
+  const mine=generation,ch=channel,sendingVersion=version;
+  const pstate=pcState();
+  const payload={v:6,s:sessionId,m:mode==='demo'?1:0,q:++seq,t:now,
+    h:[pstate.enabled?1:0,pstate.serial?1:0]};
+  if(includeShot)payload.a=packShot(shot);
+  if(includeVchk)payload.b=packVchk(vchk);
+  busy=true;lastDataTx=now;accountWire(payload);
   try{
     const result=await ch.send({type:'broadcast',event:EVENT,payload});
     if(mine!==generation)return;
     if(result==='ok'){
-      sent++;lastAck=Date.now();sentVersion=sendingVersion;error('');
-    }else{
-      failures++;error('송신 서버 확인 실패: '+result+' · 다음 주기에 최신값으로 재시도합니다.');
-    }
-  }catch(e){if(mine===generation){failures++;error('송신 오류: '+e.message);}}
+      sent++;lastAck=Date.now();sentVersion=sendingVersion;
+      if(includeShot)sentShot=shot;
+      if(includeVchk)sentVchk=vchk;
+      forceSnapshot=false;lastPresenceTx=now;lastPresenceKey=JSON.stringify(pstate);error('');
+    }else{failures++;error('데이터 중계 확인 실패: '+result+' · 다음 0.5초 주기에 최신값으로 재시도합니다.');}
+  }catch(e){if(mine===generation){failures++;error('데이터 중계 오류: '+e.message);}}
   finally{if(mine===generation){busy=false;showStats();}}
 }
 function receive(p){
-  if(!p || p.schema!=='opt3101-relay-v1' || !['live','demo'].includes(p.mode) || typeof p.session!=='string' || !Number.isInteger(p.seq))return;
-  const identity=p.session+':'+p.seq;
+  if(!p || p.v!==6 || ![0,1].includes(p.m) || typeof p.s!=='string' || p.s.length>100 || !Number.isInteger(p.q) || !Number.isFinite(p.t) || !Array.isArray(p.h) || p.h.length!==2)return;
+  const identity=p.s+':'+p.q;
   if(seenPackets.has(identity))return;
+  const next=p.s+':'+p.m;
+  const a=p.a===undefined?null:unpackShot(p.a), b=p.b===undefined?null:unpackVchk(p.b);
+  if((p.a!==undefined && !a) || (p.b!==undefined && !b))return;
   seenPackets.add(identity);
   if(seenPackets.size>512)seenPackets.delete(seenPackets.values().next().value);
-  received++;lastRx=Date.now();lastPayload=p;
-  status(p.mode==='demo'?'수신 중 · 가짜 테스트 데이터입니다. 실제 측정값이 아닙니다.':'수신 중 · 실제 UART 측정값입니다.');
-  if(window.OPTPhoneView)window.OPTPhoneView.update(p);
+  if(next!==rxStream){rxStream=next;rxShot=null;rxVchk=null;}
+  if(a)rxShot=a;
+  if(b)rxVchk=b;
+  const unpacked={schema:'opt3101-relay-v1',session:p.s,mode:p.m?'demo':'live',seq:p.q,pcSentAt:p.t,shot:rxShot,vchk:rxVchk};
+  peerUpdate({schema:PRESENCE,pc:p.s,enabled:p.h[0]===1,serial:p.h[1]===1,parameterized:true,settings:true,mode:unpacked.mode});
+  received++;lastRx=Date.now();lastPayload=unpacked;
+  status(p.m?'수신 중 · 가짜 테스트 데이터입니다.':'수신 중 · 절약형 0.5초 갱신 · 실제 UART 최신값입니다.');
+  if(window.OPTPhoneView)window.OPTPhoneView.update(unpacked);
   showStats();
 }
+function efficiencyReset(){
+  viewers.clear();lastWatch=0;watchBusy=false;lastDataTx=0;lastPresenceTx=0;lastPresenceKey='';presenceBusy=false;
+  sentShot=null;sentVchk=null;forceSnapshot=false;wireCount=0;wireBytes=0;
+  rxStream='';rxShot=null;rxVchk=null;controlSeen.clear();
+}
 async function disconnect(){
-  generation++;ready=false;active=false;connecting=false;busy=false;controlReset();
+  if(ROLE==='phone' && ready)requestWatch(true,false);
+  generation++;efficiencyReset();ready=false;active=false;connecting=false;busy=false;controlReset();
   const old=client, oldChannel=channel;client=null;channel=null;
   latestShot=null;latestVchk=null;lastPayload=null;lastRx=0;
   if(timer){clearInterval(timer);timer=null;}
@@ -408,25 +504,29 @@ async function connect(ev){
     if(mine!==generation){await local.auth.signOut({scope:'local'});return;}
     await local.realtime.setAuth(result.data.session.access_token);
     if(mine!==generation)return;
-    saveConfig(c);sent=0;received=0;failures=0;seq=0;lastAck=0;lastRx=0;lastPayload=null;
+    saveConfig(c);efficiencyReset();controlReset();sent=0;received=0;failures=0;seq=0;lastAck=0;lastRx=0;lastPayload=null;
     latestShot=null;latestVchk=null;version=0;sentVersion=0;seenPackets=new Set();mode='live';
     sessionId=globalThis.crypto && crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
     local.auth.onAuthStateChange((event)=>{
-      if(event==='SIGNED_OUT' && mine===generation && active){ready=false;status('인증이 종료되었습니다. 연결을 해제하고 다시 로그인하세요.');setButtons();}
+      if(event==='SIGNED_OUT' && mine===generation && active){ready=false;controlButtons();status('인증이 종료되었습니다. 연결을 해제하고 다시 로그인하세요.');setButtons();}
     });
     channel=local.channel(TOPIC,{config:{private:true,broadcast:{ack:true,self:false}}});
     if(ROLE==='phone'){
       channel.on('broadcast',{event:EVENT},({payload})=>receive(payload));
       channel.on('broadcast',{event:PRESENCE},({payload:p})=>{
         if(p?.schema!==PRESENCE || typeof p.pc!=='string')return;
-        peer={...p,at:Date.now()};controlButtons();
+        peerUpdate(p);
       });
       channel.on('broadcast',{event:RESULT},({payload})=>handleResult(payload));
-    }else channel.on('broadcast',{event:CONTROL},({payload})=>handleControl(payload));
+    }else{
+      channel.on('broadcast',{event:CONTROL},({payload})=>handleControl(payload));
+      channel.on('broadcast',{event:WATCH},({payload})=>handleWatch(payload));
+    }
     active=true;connecting=false;
     channel.subscribe((state,err)=>{
       if(mine!==generation)return;
-      ready=state==='SUBSCRIBED';setButtons();presence();
+      ready=state==='SUBSCRIBED';setButtons();controlButtons();
+      if(ready){requestWatch(true);lastPresenceTx=0;}else{peer=null;controlButtons();}
       if(ready){
         error('');status(ROLE==='pc'?(mode==='demo'?'연결됨 · 가짜 테스트 데이터 송신 중입니다.':'연결됨 · 실측 데이터를 기다립니다. 기존 장치 연결 후 측정을 시작하세요.'):'비공개 채널에 연결했습니다. PC 데이터를 기다립니다.');
       }else{
@@ -434,7 +534,7 @@ async function connect(ev){
         if(err || state==='CHANNEL_ERROR' || state==='TIMED_OUT')error('연결되지 않으면 URL·공개 키, SQL의 사용자 UID, 채널 opt3101-live 권한을 확인하세요.'+(err?' '+(err.message||String(err)):''));
       }
     });
-    if(ROLE==='pc')timer=setInterval(flush,500);
+    // RC6 checks pending telemetry every 100ms; sends at most once per 500ms. Commands bypass this scheduler.
     showStats();setButtons();
   }catch(e){
     if(mine!==generation)return;
@@ -453,7 +553,14 @@ if(ROLE==='pc'){
   $('live').addEventListener('click',()=>switchMode('live'));
 }
 loadConfig();setButtons();setInterval(showStats,1000);
-window.addEventListener('pagehide',()=>{if(client)client.realtime.disconnect();});
+document.addEventListener('visibilitychange',()=>{
+  if(ROLE!=='phone')return;
+  requestWatch(true,!document.hidden);controlButtons();
+});
+window.addEventListener('pagehide',()=>{
+  if(ROLE==='phone')requestWatch(true,false);
+  if(client)client.realtime.disconnect();
+});
 window.addEventListener('pageshow',ev=>{if(ev.persisted && client && active)client.realtime.connect();});
 })();
 </script></body></html>
