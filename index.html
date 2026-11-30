@@ -1,142 +1,288 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OPT3101 가짜 데이터 조회</title>
-<style>
-body{font:15px/1.6 system-ui,sans-serif;max-width:800px;margin:20px auto;padding:0 14px;color:#172033}
-input,button{box-sizing:border-box;font:inherit;padding:10px;margin:4px 0;width:100%}
-label{display:block;margin-top:10px}button{cursor:pointer}#status{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#f1f5f9}
-#values{border:1px solid #cbd5e1;padding:12px;white-space:pre-wrap}#plot{height:260px}small{display:block;color:#475569}
-</style>
-</head>
-<body>
-<h2>OPT3101 가짜 데이터 조회</h2>
-<p>PC와 같은 Supabase 연결 정보를 입력하세요. 이 간단 버전은 공개 채널의 가짜값만 받습니다.</p>
-<label>Project URL<input id="url" placeholder="https://xxxxxxxx.supabase.co" autocomplete="off" spellcheck="false"></label>
-<label>Publishable key<input id="key" type="password" placeholder="sb_publishable_..." autocomplete="off" spellcheck="false"></label>
-<label>채널명<input id="topic" value="opt3101-demo" autocomplete="off" spellcheck="false"></label>
-<button id="connect">연결합니다</button>
-<button id="disconnect" disabled>연결을 해제합니다</button>
-<p id="status" role="status">아직 연결하지 않았습니다.</p>
-<div id="values">수신한 측정값이 없습니다.</div>
-<p id="count">수신 패킷은 0개입니다.</p>
-<div id="plot"><canvas id="chart" aria-label="거리 추이 그래프" role="img"></canvas></div>
-<small>연결 정보는 저장하지 않습니다. 화면을 닫으면 다시 입력해야 합니다. 공개 채널에 회사 실측값이나 비밀번호를 보내지 마세요.</small>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.76.0/dist/umd/supabase.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OPT3101 휴대폰 조회</title><style>
+#ol-relay{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172333;background:#fff;border:1px solid #bcc8d6;border-radius:6px;margin:10px;padding:12px;position:relative;z-index:2}
+#ol-relay *{box-sizing:border-box}#ol-relay summary{font-size:16px;font-weight:700;cursor:pointer}#ol-relay .ol-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}#ol-relay label{display:block;font-size:12px}#ol-relay input:not([type=checkbox]){display:block;width:100%!important;min-height:38px;padding:7px;border:1px solid #b8c5d5;border-radius:4px;background:#fff;color:#172333}#ol-relay button{min-height:38px;padding:6px 12px;border:1px solid #aebed1;border-radius:4px;background:#f4f7fb;color:#172333;font:inherit;cursor:pointer}#ol-relay button:disabled{opacity:.5;cursor:default}#ol-relay .ol-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}#ol-relay .ol-note{font-size:12px;color:#526177;margin:7px 0}#ol-relay #ol-status{font-weight:650;white-space:pre-wrap;overflow-wrap:anywhere;padding:7px 0}#ol-relay .ol-stats{font-size:12px;line-height:1.8;font-variant-numeric:tabular-nums}#ol-relay #ol-error{color:#a52626;white-space:pre-wrap;overflow-wrap:anywhere}#ol-relay input[type=checkbox]{width:auto;min-height:0}#ol-relay #ol-forget{font-size:12px} @media(max-width:650px){#ol-relay .ol-grid{grid-template-columns:1fr}#ol-relay{margin:8px;padding:10px}}
+
+body{margin:0;background:#edf1f5;color:#172333;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1100px;margin:auto;padding:8px}h1{font-size:20px;margin:8px 4px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.card,.plot,.volts{background:white;border:1px solid #bcc8d6;border-radius:6px;padding:12px}.card .value{font-size:26px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.card .label,.minor{font-size:12px;color:#526177}.mode{padding:10px;border:1px solid #bcc8d6;background:white;margin:8px 0;font-weight:700}.mode.demo{background:#fff5d8;color:#785400;border-color:#c79837}.mode.live{background:#e8f2ff;color:#174c8c}.plots{display:grid;gap:8px}.plot h2,.volts h2{font-size:14px;margin:0 0 8px}.canvas-wrap{position:relative;height:220px}.volts{margin:8px 0;overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:7px;border-bottom:1px solid #d5dde7;text-align:right}th:first-child,td:first-child{text-align:left}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.controls button{padding:8px 12px;border:1px solid #aebed1;border-radius:4px;background:white;cursor:pointer}#freshness{font-size:12px;white-space:pre-wrap}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:500px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card .value{font-size:24px}}
+</style><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script></head><body><main><h1>OPT3101 · 휴대폰 실시간 조회</h1><section id="ol-relay" aria-label="Supabase リレー"><details open><summary>휴대폰 조회 · 연결 설정</summary>
+<p class="ol-note">PC와 휴대폰에서 같은 계정으로 로그인하세요. 비공개 채널: <b>opt3101-live</b> · 실제 측정값과 가짜 테스트 데이터는 구분됩니다.</p>
+<form id="ol-form"><div class="ol-grid">
+<label>Supabase Project URL<input id="ol-url" type="url" placeholder="https://프로젝트.supabase.co" autocomplete="off" required></label>
+<label>Publishable key 또는 anon key<input id="ol-key" type="text" placeholder="sb_publishable_… 또는 anon JWT" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+<label>동일 계정 이메일<input id="ol-email" type="email" autocomplete="username" required></label>
+<label>비밀번호<input id="ol-password" type="password" autocomplete="current-password" required></label>
+</div><p class="ol-note"><label><input id="ol-remember" type="checkbox" checked> 이 기기에 URL·공개 키·이메일만 기억합니다. 비밀번호와 로그인 토큰은 저장하지 않습니다.</label></p>
+<div class="ol-actions"><button id="ol-connect" type="submit">로그인 · 수신 연결</button><button id="ol-disconnect" type="button" disabled>로그아웃 · 연결 해제</button><button id="ol-forget" type="button">저장 설정 지우기</button></div></form>
+<p class="ol-note">이 화면은 조회 전용입니다. 보드 명령을 보내지 않습니다. 휴대폰 화면을 켜 둔 상태로 사용하세요. 백그라운드에서는 브라우저가 수신을 멈출 수 있습니다.</p>
+</details><div id="ol-status" role="status" aria-live="polite">연결하지 않았습니다.</div><div id="ol-error" role="alert"></div><div class="ol-stats" id="ol-stats">채널: opt3101-live</div></section>
+<div id="data-mode" class="mode">아직 수신한 데이터가 없습니다.</div><div id="freshness">새 측정값을 기다립니다.</div>
+<div class="cards"><section class="card"><div class="label">거리 (mm)</div><div class="value" id="v-dist">—</div></section><section class="card"><div class="label">Amplitude</div><div class="value" id="v-amp">—</div></section><section class="card"><div class="label">ToF 온도 (°C)</div><div class="value" id="v-tof">—</div></section><section class="card"><div class="label">LD 온도 (°C)</div><div class="value" id="v-ld">—</div></section><section class="card"><div class="label">FET 온도 (°C)</div><div class="value" id="v-fet">—</div></section><section class="card"><div class="label">SHOT 번호</div><div class="value" id="v-shot">—</div></section></div>
+<div class="controls"><button id="clear-chart" type="button">화면 기록 지우기</button></div><div class="minor">최근 180개의 서로 다른 SHOT을 표시합니다. 중계 주기 내의 중간 SHOT은 생략됩니다. 전체 기록은 PC에 남습니다.</div>
+<div class="plots"><section class="plot"><h2>거리 · mm</h2><div class="canvas-wrap"><canvas id="chart-dist" role="img" aria-label="거리 · mm"></canvas></div></section><section class="plot"><h2>Amplitude</h2><div class="canvas-wrap"><canvas id="chart-amp" role="img" aria-label="Amplitude"></canvas></div></section><section class="plot"><h2>온도 · °C</h2><div class="canvas-wrap"><canvas id="chart-temp" role="img" aria-label="온도 · °C"></canvas></div></section></div>
+<section class="volts"><h2>전압 · VCHK 최신값</h2><p class="minor">이 값은 원본이 제공하는 환산값입니다. 단위는 mV이며, pin은 ADC 핀 값, source는 원본 환산값입니다. 갱신 시각을 확인하세요.</p><table><thead><tr><th>항목</th><th>pin (mV)</th><th>source (mV)</th><th>상태</th></tr></thead><tbody id="voltage-rows"></tbody></table></section>
+<div class="sr-only" id="accessible-latest" aria-live="polite"></div><p class="minor">이 화면은 현재 연결 이후의 데이터만 받습니다. 과거 이력을 서버에 저장하거나 조회하지 않습니다. 화면을 끄거나 다른 앱으로 전환하면 수신이 정지할 수 있습니다.</p></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8/dist/umd/supabase.js"></script><script>
+(function(){
 'use strict';
-const $=id=>document.getElementById(id);
-let client=null,chart=null,epoch=0,joined=false,lastPacket=0,lastTof=0;
-let packets=0,sender='',stream='',seq=0,gaps=0;
-function status(text){$('status').textContent=text;}
-function controls(){
-  $('connect').disabled=!!client;
-  $('disconnect').disabled=!client;
-  for(const id of ['url','key','topic'])$(id).disabled=!!client;
+const el=id=>document.getElementById(id);
+const keys=['VB1_W','VB2_W','VT1_W','VB1_L','VB2_L','VT1_L'];
+const fmt=(v,n=2)=>typeof v==='number' && Number.isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:n}):'—';
+let stream='',lastShotIdentity='',lastVchkIdentity='',chartMap={},shotChangedAt=0,vchkChangedAt=0;
+const rowMap={};
+for(const k of keys){
+  const tr=document.createElement('tr');
+  for(const txt of [k,'—','—','—']){const td=document.createElement('td');td.textContent=txt;tr.appendChild(td);}
+  el('voltage-rows').appendChild(tr);rowMap[k]=tr;
 }
-function num(value){
-  return typeof value==='number'&&Number.isFinite(value)?value:null;
+if(window.Chart){
+  const definitions={dist:[['거리','#2563eb']],amp:[['Amplitude','#2563eb']],temp:[['ToF','#2563eb'],['LD','#54749a'],['FET','#68707d']]};
+  for(const [k,defs] of Object.entries(definitions)){
+    chartMap[k]=new Chart(el('chart-'+k),{type:'line',data:{labels:[],datasets:defs.map(([label,color])=>({label,data:[],borderColor:color,borderWidth:1.5,pointRadius:0,spanGaps:false,tension:0}))},options:{responsive:true,maintainAspectRatio:false,animation:false,normalized:true,plugins:{legend:{display:k==='temp'}},scales:{x:{ticks:{maxTicksLimit:5,maxRotation:0}},y:{beginAtZero:false}}}});
+  }
+}else{el('freshness').textContent='그래프 라이브러리를 불러오지 못했습니다. 숫자 표시는 사용할 수 있습니다.';}
+function clear(){
+  for(const chart of Object.values(chartMap)){chart.data.labels=[];for(const d of chart.data.datasets)d.data=[];chart.update('none');}
 }
-function display(value,unit){
-  const n=num(value);
-  return n===null?'—':n.toFixed(2)+unit;
+function reset(){
+  clear();stream='';lastShotIdentity='';lastVchkIdentity='';shotChangedAt=0;vchkChangedAt=0;
+  for(const k of ['dist','amp','tof','ld','fet','shot'])el('v-'+k).textContent='—';
+  for(const row of Object.values(rowMap))for(let i=1;i<4;i++)row.children[i].textContent='—';
+  el('data-mode').className='mode';el('data-mode').textContent='아직 수신한 데이터가 없습니다.';el('freshness').textContent='새 측정값을 기다립니다.';
+}
+function plot(k,label,values){
+  const chart=chartMap[k];if(!chart)return;
+  chart.data.labels.push(label);
+  values.forEach((v,i)=>chart.data.datasets[i].data.push(typeof v==='number' && Number.isFinite(v)?v:null));
+  if(chart.data.labels.length>180){chart.data.labels.shift();for(const d of chart.data.datasets)d.data.shift();}
+  chart.update('none');
+}
+function update(p){
+  const next=p.session+':'+p.mode;
+  if(next!==stream){reset();stream=next;}
+  el('data-mode').className='mode '+p.mode;
+  el('data-mode').textContent=p.mode==='demo'?'가짜 테스트 데이터 · 실제 측정값이 아닙니다.':'실측 데이터 · PC UART에서 전달받았습니다.';
+  if(p.shot && p.shot.data && typeof p.shot.at==='number'){
+    const s=p.shot.data;
+    const ident=p.shot.at+':'+s.virtualShot;
+    el('v-dist').textContent=fmt(s.distMm);el('v-amp').textContent=fmt(s.amp);
+    el('v-tof').textContent=fmt(s.tCh0C);el('v-ld').textContent=fmt(s.ldTempC);el('v-fet').textContent=fmt(s.fetTempC);el('v-shot').textContent=fmt(s.virtualShot,0);
+    if(ident!==lastShotIdentity){
+      lastShotIdentity=ident;shotChangedAt=Date.now();
+      const time=new Date(p.shot.at).toLocaleTimeString();
+      plot('dist',time,[s.distMm]);plot('amp',time,[s.amp]);plot('temp',time,[s.tCh0C,s.ldTempC,s.fetTempC]);
+    }
+    el('accessible-latest').textContent='거리 '+fmt(s.distMm)+' mm, Amplitude '+fmt(s.amp)+', ToF '+fmt(s.tCh0C)+' 도, LD '+fmt(s.ldTempC)+' 도, FET '+fmt(s.fetTempC)+' 도, SHOT '+fmt(s.virtualShot,0);
+  }
+  if(p.vchk && p.vchk.data){
+    const ident=String(p.vchk.at)+':'+p.vchk.data.sampleIndex;
+    if(ident!==lastVchkIdentity){lastVchkIdentity=ident;vchkChangedAt=Date.now();}
+    for(const k of keys){
+      const row=rowMap[k],v=p.vchk.data;
+      row.children[1].textContent=fmt(v[k+'_pinMv']);row.children[2].textContent=fmt(v[k+'_sourceMv']);
+      row.children[3].textContent=typeof v[k+'_error']==='string' && v[k+'_error']?v[k+'_error'].slice(0,100):'—';
+    }
+  }
+}
+function age(lastRx,p){
+  if(!p)return;
+  const times=[];
+  for(const [key,label] of [['shot','SHOT'],['vchk','VCHK']]){
+    if(p[key] && typeof p[key].at==='number'){
+      const d=new Date(p[key].at);
+      const changed=key==='shot'?shotChangedAt:vchkChangedAt;
+      const elapsed=changed?Math.max(0,Math.floor((Date.now()-changed)/1000)):0;
+      times.push(label+' PC 취득 '+d.toLocaleTimeString()+' · 새 표본 '+elapsed+'초 전'+(elapsed>10?' (값 갱신 멈춤)':''));
+    }else{times.push(label+' 미수신');}
+  }
+  const elapsed=lastRx?Math.floor((Date.now()-lastRx)/1000):0;
+  el('freshness').textContent=times.join(' · ')+'\n'+(elapsed>10?'새 데이터 수신이 멈췄습니다. 화면의 값은 마지막 수신값입니다.':'수신 경과 '+elapsed+'초 · 시각은 PC 시계 기준입니다. 취득 시각이 갱신되는지 확인하세요.');
+}
+window.OPTPhoneView={update,age,reset};
+el('clear-chart').addEventListener('click',clear);
+})();
+</script><script>
+(function(){
+'use strict';
+const ROLE="phone";
+const TOPIC='opt3101-live', EVENT='telemetry', STORAGE='opt3101_relay_config_v1';
+const $=id=>document.getElementById('ol-'+id);
+let client=null, channel=null, ready=false, active=false, connecting=false, generation=0;
+let mode='live', latestShot=null, latestVchk=null, version=0, sentVersion=0, busy=false;
+let sent=0, received=0, failures=0, seq=0, demoIndex=0, lastAck=0, lastRx=0, lastPayload=null, timer=null;
+let sessionId='';
+let seenPackets=new Set();
+const number=v=>typeof v==='number' && Number.isFinite(v)?v:null;
+const text=(v,max=100)=>typeof v==='string'?v.slice(0,max):'';
+function status(s){ $('status').textContent=s; }
+function error(s){ $('error').textContent=s || ''; }
+function setButtons(){
+  $('connect').disabled=active || connecting;
+  $('disconnect').disabled=!active && !connecting;
+  if(ROLE==='pc'){
+    $('demo').disabled=!ready || mode==='demo';
+    $('live').disabled=!ready || mode==='live';
+  }
+}
+function formatTime(t){return t?new Date(t).toLocaleTimeString():'—';}
+function showStats(){
+  if(ROLE==='pc'){
+    $('stats').textContent='모드: '+(mode==='demo'?'가짜 테스트':'실측')+' · 서버 확인 송신 '+sent+'회 · 실패 '+failures+'회 · 마지막 서버 확인 '+formatTime(lastAck)+' · 최대 2회/초 (최신값). 서버 확인은 휴대폰 수신 확인이 아닙니다.';
+  }else{
+    const elapsed=lastRx?Math.max(0,Math.floor((Date.now()-lastRx)/1000)):null;
+    $('stats').textContent='수신 '+received+'회 · 마지막 수신 '+formatTime(lastRx)+(elapsed===null?'':' · '+elapsed+'초 경과')+' · 채널 '+TOPIC;
+    if(ready && lastRx && elapsed>10){status('수신 대기: 10초 이상 새 데이터가 없습니다. PC 측정·중계 상태를 확인하세요.');}
+    if(window.OPTPhoneView) window.OPTPhoneView.age(lastRx,lastPayload);
+  }
+}
+function cleanShot(s){
+  const r={};
+  for(const k of ['physicalShot','virtualShot','channel','distMm','amp','amb','tCh0C','ldTempC','fetTempC'])r[k]=number(s[k]);
+  r.flags=text(s.flags);
+  return r;
+}
+function cleanVchk(s){
+  const r={sampleIndex:number(s.sampleIndex)};
+  for(const k of ['VB1_W','VB2_W','VT1_W','VB1_L','VB2_L','VT1_L']){
+    r[k+'_pinMv']=number(s[k+'_pinMv']);
+    r[k+'_sourceMv']=number(s[k+'_sourceMv']);
+    r[k+'_error']=text(s[k+'_error']);
+  }
+  return r;
+}
+window.OPTLiveRelay={
+  onShot(s){if(ROLE==='pc' && active && mode==='live' && s){latestShot={at:Date.now(),data:cleanShot(s)};version++;}},
+  onVchk(s){if(ROLE==='pc' && active && mode==='live' && s){latestVchk={at:Date.now(),data:cleanVchk(s)};version++;}}
+};
+function validateConfig(){
+  let url;
+  try{url=new URL($('url').value.trim());}catch(e){throw new Error('Project URL을 확인하세요.');}
+  if(url.protocol!=='https:' || url.username || url.password || url.search || url.hash || (url.pathname!=='/' && url.pathname!==''))throw new Error('Project URL에는 https://프로젝트주소 만 넣으세요.');
+  const key=$('key').value.trim(), email=$('email').value.trim(), password=$('password').value;
+  if(key.startsWith('sb_secret_'))throw new Error('Secret key는 사용할 수 없습니다. Publishable key 또는 anon key를 넣으세요.');
+  if(!key.startsWith('sb_publishable_')){
+    try{
+      const payload=key.split('.')[1];
+      const b64=payload.replace(/-/g,'+').replace(/_/g,'/');
+      const jwt=JSON.parse(atob(b64.padEnd(Math.ceil(b64.length/4)*4,'=')));
+      if(jwt.role!=='anon')throw new Error('not anon');
+    }catch(e){throw new Error('Publishable key 또는 role이 anon인 기존 anon key를 사용하세요. service_role 키는 금지합니다.');}
+  }
+  if(!email || !password)throw new Error('이메일과 비밀번호를 입력하세요.');
+  return {url:url.origin,key,email,password};
+}
+function loadConfig(){
+  try{
+    const c=JSON.parse(localStorage.getItem(STORAGE)||'null');
+    if(c){$('url').value=c.url||'';$('key').value=c.key||'';$('email').value=c.email||'';}
+  }catch(e){}
+}
+function saveConfig(c){
+  try{
+    if($('remember').checked)localStorage.setItem(STORAGE,JSON.stringify({url:c.url,key:c.key,email:c.email}));
+    else localStorage.removeItem(STORAGE);
+  }catch(e){}
+}
+function switchMode(next){
+  mode=next;latestShot=null;latestVchk=null;version++;sentVersion=version;
+  setButtons();
+  if(ready)status(mode==='demo'?'연결됨 · 가짜 테스트 데이터 송신 중입니다.':'연결됨 · 실측 모드입니다. 새로운 UART 측정값을 기다립니다.');
+}
+async function flush(){
+  if(ROLE!=='pc' || !ready || !channel || busy)return;
+  if(mode==='demo'){
+    const t=Date.now()/1000;
+    latestShot={at:Date.now(),data:{physicalShot:demoIndex,virtualShot:demoIndex++,channel:0,distMm:800+120*Math.sin(t/2),amp:1200+200*Math.cos(t/3),amb:0,tCh0C:28+0.8*Math.sin(t/8),ldTempC:32+Math.sin(t/10),fetTempC:35+Math.cos(t/12),flags:''}};
+    version++;
+  }
+  if(version===sentVersion || (!latestShot && !latestVchk))return;
+  const mine=generation, ch=channel, sendingVersion=version;
+  const payload={schema:'opt3101-relay-v1',session:sessionId,mode,seq:++seq,pcSentAt:Date.now(),shot:latestShot,vchk:latestVchk};
+  busy=true;
+  try{
+    const result=await ch.send({type:'broadcast',event:EVENT,payload});
+    if(mine!==generation)return;
+    if(result==='ok'){
+      sent++;lastAck=Date.now();sentVersion=sendingVersion;error('');
+    }else{
+      failures++;error('송신 서버 확인 실패: '+result+' · 다음 주기에 최신값으로 재시도합니다.');
+    }
+  }catch(e){if(mine===generation){failures++;error('송신 오류: '+e.message);}}
+  finally{if(mine===generation){busy=false;showStats();}}
 }
 function receive(p){
-  if(!p||p.schema!=='opt3101_cloud_test_v1'||p.mode!=='demo')return;
-  if(!/^[a-z]+-[a-f0-9]{24}$/.test(p.sender||''))return;
-  if(!/^stream-[a-f0-9]{24}$/.test(p.stream||''))return;
-  if(!Number.isSafeInteger(p.seq)||p.seq<1)return;
-  if(!Array.isArray(p.samples)||p.samples.length>200)return;
-  if(sender&&sender!==p.sender)return;
-  sender=p.sender;
-  if(stream!==p.stream){
-    stream=p.stream;seq=0;gaps=0;lastTof=0;
-    $('values').textContent='새 데이터 흐름에서 측정값을 기다립니다.';
-    if(chart){chart.data.labels=[];chart.data.datasets[0].data=[];chart.update('none');}
-  }
-  if(p.seq<=seq)return;
-  if(seq)gaps+=Math.max(0,p.seq-seq-1);
-  seq=p.seq;packets++;lastPacket=Date.now();
-  $('count').textContent='수신 패킷은 '+packets+'개입니다. 중간 번호 공백은 '+gaps+'개입니다.';
-  let latest=null;
-  for(const s of p.samples){
-    if(!s||s.kind!=='tof'||num(s.at)===null||s.at<1e12||s.at>8e15)continue;
-    latest=s;
-    if(chart){
-      chart.data.labels.push(new Date(s.at).toLocaleTimeString());
-      chart.data.datasets[0].data.push(num(s.distMm));
-    }
-  }
-  if(latest){
-    lastTof=Date.now();
-    $('values').textContent='거리: '+display(latest.distMm,' mm')+'\nAmplitude: '+display(latest.amp,'')+'\nLD 온도: '+display(latest.ldTempC,' °C')+'\nFET 온도: '+display(latest.fetTempC,' °C');
-  }
-  if(chart){
-    const excess=chart.data.labels.length-600;
-    if(excess>0){chart.data.labels.splice(0,excess);chart.data.datasets[0].data.splice(0,excess);}
-    chart.update('none');
-  }
-  paint();
-}
-function paint(){
-  const now=Date.now();
-  $('values').style.opacity=joined&&lastTof&&now-lastTof<5000?'1':'.45';
-  if(!joined)return;
-  if(!lastPacket)status('채널에 연결했습니다. PC에서 가짜 데이터 시작을 누르세요.');
-  else if(now-lastPacket>5000)status('새 패킷이 5초 이상 도착하지 않았습니다. PC 중계와 인터넷 연결을 확인하세요.');
-  else if(!lastTof||now-lastTof>5000)status('패킷은 도착하지만 새 거리 샘플이 없습니다.');
-  else status('가짜 데이터를 수신하고 있습니다. 마지막 수신 시각은 '+new Date(lastPacket).toLocaleTimeString()+'입니다.');
+  if(!p || p.schema!=='opt3101-relay-v1' || !['live','demo'].includes(p.mode) || typeof p.session!=='string' || !Number.isInteger(p.seq))return;
+  const identity=p.session+':'+p.seq;
+  if(seenPackets.has(identity))return;
+  seenPackets.add(identity);
+  if(seenPackets.size>512)seenPackets.delete(seenPackets.values().next().value);
+  received++;lastRx=Date.now();lastPayload=p;
+  status(p.mode==='demo'?'수신 중 · 가짜 테스트 데이터입니다. 실제 측정값이 아닙니다.':'수신 중 · 실제 UART 측정값입니다.');
+  if(window.OPTPhoneView)window.OPTPhoneView.update(p);
+  showStats();
 }
 async function disconnect(){
-  ++epoch;joined=false;
-  const old=client;client=null;controls();
-  status('연결을 해제했습니다. 남아 있는 값은 과거 기록입니다.');paint();
-  if(old){
-    try{old.realtime.disconnect();await old.removeAllChannels();}catch(e){}
-  }
+  generation++;ready=false;active=false;connecting=false;busy=false;
+  const old=client, oldChannel=channel;client=null;channel=null;
+  latestShot=null;latestVchk=null;lastPayload=null;lastRx=0;
+  if(timer){clearInterval(timer);timer=null;}
+  $('password').value='';setButtons();status('연결을 해제했습니다.');
+  if(window.OPTPhoneView)window.OPTPhoneView.reset();
+  try{if(oldChannel)await old.removeChannel(oldChannel);}catch(e){}
+  try{if(old){await old.auth.signOut({scope:'local'});old.realtime.disconnect();}}catch(e){}
 }
-$('disconnect').onclick=()=>void disconnect();
-$('connect').onclick=()=>{
-  if(client)return;
-  let own=null;
+async function connect(ev){
+  ev.preventDefault();if(active || connecting)return;
+  error('');let c;
+  try{c=validateConfig();}catch(e){error(e.message);return;}
+  if(!window.supabase || !window.supabase.createClient){error('Supabase 라이브러리를 불러오지 못했습니다. 인터넷·CDN 차단 여부를 확인하고 새로고침하세요.');return;}
+  connecting=true;setButtons();status('로그인 중입니다…');
+  const mine=++generation;
+  const local=window.supabase.createClient(c.url,c.key,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'opt3101-'+ROLE},realtime:{params:{eventsPerSecond:5}}});
+  client=local;
   try{
-    if(!window.supabase)throw Error('Supabase 라이브러리를 불러오지 못했습니다. jsDelivr 접속을 확인하세요.');
-    const url=new URL($('url').value.trim());
-    if(url.protocol!=='https:'||!/^[-a-z0-9]+\.supabase\.co$/i.test(url.hostname)||url.username||url.password||url.search||url.hash||!['','/'].includes(url.pathname))throw Error('Project URL을 확인하세요.');
-    const key=$('key').value.trim();
-    if(!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key))throw Error('sb_publishable_로 시작하는 Publishable key를 입력하세요. Secret key는 사용하지 마세요.');
-    const topic=$('topic').value.trim();
-    if(!/^[A-Za-z0-9_-]{3,96}$/.test(topic)||topic==='realtime')throw Error('채널명을 확인하세요. 기본값은 opt3101-demo입니다.');
-    if(!chart&&window.Chart){
-      chart=new Chart($('chart'),{type:'line',data:{labels:[],datasets:[{label:'거리 (mm)',data:[],borderColor:'#2563eb',borderWidth:2,pointRadius:0,spanGaps:false}]},options:{animation:false,responsive:true,maintainAspectRatio:false,scales:{x:{ticks:{maxTicksLimit:5}}}}});
-    }
-    if(!window.Chart)$('plot').textContent='그래프 라이브러리를 불러오지 못했습니다. 숫자 수신은 가능합니다.';
-    own=window.supabase.createClient(url.origin,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
-    client=own;const token=++epoch;
-    joined=false;lastPacket=0;lastTof=0;packets=0;sender='';stream='';seq=0;gaps=0;
-    $('values').textContent='수신한 측정값이 없습니다.';
-    $('count').textContent='수신 패킷은 0개입니다.';
-    if(chart){chart.data.labels=[];chart.data.datasets[0].data=[];chart.update('none');}
-    controls();status('실시간 채널에 연결하고 있습니다.');paint();
-    own.channel(topic,{config:{private:false,broadcast:{self:false}}})
-      .on('broadcast',{event:'opt-samples'},({payload})=>{if(token===epoch&&joined)receive(payload);})
-      .subscribe(state=>{
-        if(token!==epoch)return;
-        joined=state==='SUBSCRIBED';
-        if(joined)paint();
-        else if(['CHANNEL_ERROR','TIMED_OUT','CLOSED'].includes(state)){
-          status('연결 상태는 '+state+'입니다. 연결을 해제한 뒤 URL·키·네트워크를 확인하세요.');paint();
-        }
-      });
+    const result=await local.auth.signInWithPassword({email:c.email,password:c.password});
+    c.password='';$('password').value='';
+    if(result.error)throw result.error;
+    if(mine!==generation){await local.auth.signOut({scope:'local'});return;}
+    await local.realtime.setAuth(result.data.session.access_token);
+    if(mine!==generation)return;
+    saveConfig(c);sent=0;received=0;failures=0;seq=0;lastAck=0;lastRx=0;lastPayload=null;
+    latestShot=null;latestVchk=null;version=0;sentVersion=0;seenPackets=new Set();mode='live';
+    sessionId=globalThis.crypto && crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
+    local.auth.onAuthStateChange((event)=>{
+      if(event==='SIGNED_OUT' && mine===generation && active){ready=false;status('인증이 종료되었습니다. 연결을 해제하고 다시 로그인하세요.');setButtons();}
+    });
+    channel=local.channel(TOPIC,{config:{private:true,broadcast:{ack:true,self:false}}});
+    if(ROLE==='phone')channel.on('broadcast',{event:EVENT},({payload})=>receive(payload));
+    active=true;connecting=false;
+    channel.subscribe((state,err)=>{
+      if(mine!==generation)return;
+      ready=state==='SUBSCRIBED';setButtons();
+      if(ready){
+        error('');status(ROLE==='pc'?(mode==='demo'?'연결됨 · 가짜 테스트 데이터 송신 중입니다.':'연결됨 · 실측 데이터를 기다립니다. 기존 장치 연결 후 측정을 시작하세요.'):'비공개 채널에 연결했습니다. PC 데이터를 기다립니다.');
+      }else{
+        status('채널 상태: '+state+' · 연결 복구를 기다립니다.');
+        if(err || state==='CHANNEL_ERROR' || state==='TIMED_OUT')error('연결되지 않으면 URL·공개 키, SQL의 사용자 UID, 채널 opt3101-live 권한을 확인하세요.'+(err?' '+(err.message||String(err)):''));
+      }
+    });
+    if(ROLE==='pc')timer=setInterval(flush,500);
+    showStats();setButtons();
   }catch(e){
-    if(own&&client===own){++epoch;joined=false;client=null;own.realtime.disconnect();void own.removeAllChannels().catch(()=>{});}
-    controls();status('연결하지 못했습니다. '+e.message);paint();
-  }
-};
-setInterval(paint,1000);
-</script>
-</body>
-</html>
+    if(mine!==generation)return;
+    const msg=e.message||String(e);await disconnect();status('로그인 또는 연결에 실패했습니다.');error(msg+' · 같은 계정의 이메일·비밀번호와 Project URL·키를 확인하세요.');
+  }finally{c.password='';}
+}
+$('form').addEventListener('submit',connect);
+$('disconnect').addEventListener('click',disconnect);
+$('forget').addEventListener('click',()=>{
+  try{localStorage.removeItem(STORAGE);}catch(e){}
+  for(const id of ['url','key','email','password'])$(id).value='';
+  error('저장한 연결 설정을 지웠습니다. 현재 연결은 로그아웃 버튼으로 종료하세요.');
+});
+if(ROLE==='pc'){
+  $('demo').addEventListener('click',()=>switchMode('demo'));
+  $('live').addEventListener('click',()=>switchMode('live'));
+}
+loadConfig();setButtons();setInterval(showStats,1000);
+window.addEventListener('pagehide',()=>{if(client)client.realtime.disconnect();});
+window.addEventListener('pageshow',ev=>{if(ev.persisted && client && active)client.realtime.connect();});
+})();
+</script></body></html>
